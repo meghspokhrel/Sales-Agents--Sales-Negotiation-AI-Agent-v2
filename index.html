@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Negotiation Agent | OrionPulse AI Workforce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="brand">
+                    <div class="brand-logo">OP</div>
+                    <span class="brand-text">OrionPulse</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Workspace</div>
+                    <a href="#" class="nav-item active">Overview</a>
+                    <a href="#" class="nav-item">Active Deals <span class="nav-badge">14</span></a>
+                    <a href="#" class="nav-item">Contacts</a>
+                    <a href="#" class="nav-item">Accounts</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Intelligence</div>
+                    <a href="#" class="nav-item">Analytics</a>
+                    <a href="#" class="nav-item">Performance</a>
+                    <a href="#" class="nav-item">Objections Hub</a>
+                    <a href="#" class="nav-item">Playbooks</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <a href="#" class="nav-item">Integrations</a>
+                    <a href="#" class="nav-item">Settings</a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="agent-status">
+                    <div class="status-indicator"></div>
+                    <div class="status-text">
+                        <strong>Agent Active</strong><br>
+                        Autonomous Mode
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search deals, contacts, tactics..." id="searchInput">
+                    <span class="search-shortcut">⌘K</span>
+                </div>
+                <div class="header-actions">
+                    <div class="demo-badge">Demo Mode</div>
+                    <button class="header-btn" title="Notifications">🔔</button>
+                    <button class="header-btn" title="Help">❓</button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- 1. Hero / Agent Header -->
+                <div class="agent-header fade-in">
+                    <div class="agent-header-top">
+                        <div class="agent-title-section">
+                            <div class="agent-category">Sales Agents / Negotiation Intelligence</div>
+                            <h1 class="agent-title">AI NEGOTIATION AGENT</h1>
+                            <p class="agent-subtitle">Autonomous deal structuring, real-time objection handling, and value-maximizing counteroffers.</p>
+                        </div>
+                        <div class="agent-meta">
+                            <div class="agent-meta-item status">Operational</div>
+                            <div class="agent-meta-item">Agent ID: OP-NEG-AGENT-001</div>
+                            <div class="mode-selector">
+                                <span class="mode-label">Mode:</span>
+                                <span class="mode-value">Autonomous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Metric Cards -->
+                    <div class="agent-metrics">
+                        <div class="metric-card">
+                            <div class="metric-value">14</div>
+                            <div class="metric-label">Active Deals</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$4.2M</div>
+                            <div class="metric-label">Pipeline Value</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">78%</div>
+                            <div class="metric-label">Win Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">4.2%</div>
+                            <div class="metric-label">Avg Discount</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">High Risk Deals</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Actions -->
+                    <div class="agent-actions">
+                        <button class="btn btn-primary" id="startNegotiationBtn">Start New Negotiation</button>
+                        <button class="btn btn-secondary" id="runDemoBtn">Run Demo Simulation</button>
+                        <button class="btn btn-secondary">Configure Strategy</button>
+                    </div>
+                </div>
+
+                <!-- 2. Command Center Banner -->
+                <div class="command-center fade-in">
+                    <h2 class="command-headline">CLOSE MORE DEALS WITH HIGHER MARGINS</h2>
+                    <p class="command-subheadline">The AI Negotiation Agent models prospect behavioral signals, automates term trade-offs, and protects pricing power in real-time.</p>
+                    <div class="command-cta">
+                        <button class="btn btn-primary">Launch Live Assistant</button>
+                        <button class="btn btn-secondary">View Strategy Matrix</button>
+                    </div>
+                </div>
+
+                <!-- 3. Core Interaction & Intelligence Section -->
+                <div class="simulator-container fade-in" style="margin-bottom: 24px;">
+                    <!-- Left: Interactive Negotiation Console -->
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-title">Live Negotiation Simulator</div>
+                            <div class="chat-status">Acme Corp Enterprise License</div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message customer">
+                                <div class="message-label">Prospect (Acme Procurement)</div>
+                                "We like the Enterprise plan, but $150k/year is above our allocated Q3 budget. We can move forward today if you reduce it to $120k."
+                            </div>
+                            <div class="message agent">
+                                <div class="message-label">AI Negotiation Agent</div>
+                                "I understand budget constraints are top of mind. Rather than a straight $30k price cut, we can offer $132k/year if we move to a 2-year agreement, or maintain $150k while bundling premium implementation and support at zero added cost."
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input" placeholder="Type prospect response or counteroffer..." id="chatInput">
+                                <button class="chat-send-btn" id="sendBtn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: AI Intelligence Panel -->
+                    <div class="analysis-panel">
+                        <div class="analysis-header">
+                            <div class="analysis-title">Deal Intelligence</div>
+                            <div class="demo-indicator">Live Analysis</div>
+                        </div>
+                        <div class="analysis-body">
+                            <!-- Score Circle Gauge -->
+                            <div class="score-container" style="margin-bottom: 20px; --score: 84;">
+                                <div class="score-circle">
+                                    <span class="score-value">84</span>
+                                </div>
+                                <div class="score-info">
+                                    <div class="score-title">Probability of Close</div>
+                                    <div class="score-desc">High closing probability based on early procurement engagement.</div>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Signals Grid -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Negotiation Signals</div>
+                                <div class="signal-grid">
+                                    <div class="signal-item">
+                                        <span class="signal-name">Buy Intent</span>
+                                        <span class="signal-value strong">Strong</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Urgency</span>
+                                        <span class="signal-value moderate">High (EOQ)</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Authority</span>
+                                        <span class="signal-value strong">VP Procurement</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Price Sensitivity</span>
+                                        <span class="signal-value moderate">Medium</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommended Next Action -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Recommended Strategy</div>
+                                <div class="analysis-value highlight">Trade Multi-Year Duration for Price Concession</div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Quick Execution</div>
+                                <div class="action-grid">
+                                    <button class="action-btn primary">Generate Offer</button>
+                                    <button class="action-btn">Escalate</button>
+                                    <button class="action-btn">Concede Terms</button>
+                                    <button class="action-btn">Pause Deal</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Recommended AI Strategy Grid -->
+                <div class="card strategy-section fade-in" style="margin-bottom: 24px;">
+                    <div class="card-header">
+                        <div class="card-title">Active Playbook Strategies</div>
+                        <div class="card-badge">4 Tactics Ready</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="strategy-grid">
+                            <div class="strategy-card">
+                                <div class="strategy-icon blue">⚡</div>
+                                <div class="strategy-title">Multi-Year Lock</div>
+                                <div class="strategy-desc">Grant up to a 10% discount only in exchange for a 24-month minimum commitment.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon green">🎯</div>
+                                <div class="strategy-title">Value Bundling</div>
+                                <div class="strategy-desc">Protect core ARR by bundling onboarding, premium support, or additional seats.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon orange">⚙️</div>
+                                <div class="strategy-title">Payment Terms Shift</div>
+                                <div class="strategy-desc">Trade annual upfront payment terms for minor unit-cost flexibilities.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon purple">🚀</div>
+                                <div class="strategy-title">Executive Sponsorship</div>
+                                <div class="strategy-desc">Trigger VP-level approval for custom SLAs when deal size exceeds $200k.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Live Activity Table & Operational Summary -->
+                <div class="dashboard-grid fade-in">
+                    <!-- Table: Active AI Negotiations -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Live AI Negotiation Queue</div>
+                            <div class="card-badge">Updated Just Now</div>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Account Name</th>
+                                            <th>Stage</th>
+                                            <th>Target Value</th>
+                                            <th>Margin Risk</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Acme Corporation</strong></td>
+                                            <td>Proposal & Terms</td>
+                                            <td>$150,000</td>
+                                            <td><span class="badge badge-success">Low</span></td>
+                                            <td><span class="status-pill status-active">In Progress</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Starlight Media</strong></td>
+                                            <td>Contract Review</td>
+                                            <td>$85,000</td>
+                                            <td><span class="badge badge-warning">Medium</span></td>
+                                            <td><span class="status-pill status-active">Awaiting Response</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nexus Dynamics</strong></td>
+                                            <td>Final Counteroffer</td>
+                                            <td>$310,000</td>
+                                            <td><span class="badge badge-danger">High</span></td>
+                                            <td><span class="status-pill status-pending">Requires Review</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vanguard Technologies</strong></td>
+                                            <td>Closing Agreement</td>
+                                            <td>$220,000</td>
+                                            <td><span class="badge badge-success">Low</span></td>
+                                            <td><span class="status-pill status-active">Approved</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Execution Summary -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Today's Execution Summary</div>
+                            <div class="card-badge">Automated</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="summary-item" style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 500;">
+                                    <span>Margin Protection Index</span>
+                                    <span>92.4%</span>
+                                </div>
+                                <div style="width: 100%; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 92.4%; background: var(--accent-green); height: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="summary-item" style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 500;">
+                                    <span>Objection Resolution Rate</span>
+                                    <span>86.8%</span>
+                                </div>
+                                <div style="width: 100%; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 86.8%; background: var(--accent-blue); height: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 500;">
+                                    <span>Playbook Adherence</span>
+                                    <span>98.1%</span>
+                                </div>
+                                <div style="width: 100%; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                    
