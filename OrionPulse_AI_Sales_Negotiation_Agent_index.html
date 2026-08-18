@@ -1,0 +1,1792 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Negotiation Agent | OrionPulse AI Workforce</title>
+    <meta name="description" content="AI Negotiation Agent by OrionPulse helps businesses analyze deals, craft winning strategies, handle objections intelligently, and close negotiations with AI-powered insights and real-time guidance.">
+    <meta name="author" content="OrionPulse Technologies OPC Private Limited">
+    <meta property="og:title" content="AI Negotiation Agent | OrionPulse AI Workforce">
+    <meta property="og:description" content="AI-powered negotiation intelligence that helps sales teams understand deals, overcome objections, and close with confidence.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Negotiation Agent | OrionPulse AI Workforce">
+    <meta name="twitter:description" content="AI-powered negotiation intelligence for modern sales teams.">
+    <meta name="theme-color" content="#050505">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="index,follow">
+    <meta property="og:site_name" content="OrionPulse AI Workforce">
+    <meta property="og:locale" content="en_IN">
+    <meta name="application-name" content="OrionPulse AI Workforce">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"OrionPulse AI Negotiation Agent",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web",
+  "description":"AI-powered sales negotiation intelligence for deal analysis, objection handling, pricing strategy, response guidance and negotiation performance.",
+  "brand":{"@type":"Brand","name":"OrionPulse"},
+  "publisher":{"@type":"Organization","name":"OrionPulse Technologies OPC Private Limited"}
+}
+</script>
+
+<style>
+@charset "utf-8";
+
+:root { --primary: #0047FF; --primary-light: #3366FF; --primary-dark: #0033CC; --success: #00C853; --warning: #FFB300; --danger: #FF3D00; --bg-primary: #000000; --bg-secondary: #0A0A0A; --bg-tertiary: #111111; --bg-elevated: #1A1A1A; --bg-glass: rgba(255, 255, 255, 0.03); --border-primary: rgba(255, 255, 255, 0.08); --border-secondary: rgba(255, 255, 255, 0.12); --text-primary: #FFFFFF; --text-secondary: rgba(255, 255, 255, 0.7); --text-tertiary: rgba(255, 255, 255, 0.5); --text-muted: rgba(255, 255, 255, 0.35); --sidebar-width: 260px; --header-height: 60px; --transition-fast: 150ms ease; --transition-normal: 250ms ease; --transition-slow: 400ms ease; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px; --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3); --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4); --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5); --shadow-glow: 0 0 30px rgba(0, 71, 255, 0.3); }
+
+*, ::before, ::after { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb { background: var(--border-secondary); border-radius: 3px; }
+
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+.app-container { display: flex; min-height: 100vh; }
+
+.sidebar { width: var(--sidebar-width); background: var(--bg-secondary); border-right: 1px solid var(--border-primary); display: flex; flex-direction: column; position: fixed; left: 0px; top: 0px; bottom: 0px; z-index: 100; transition: transform var(--transition-normal); }
+
+.sidebar.collapsed { transform: translateX(calc(-1 * var(--sidebar-width))); }
+
+.sidebar-header { padding: 20px; border-bottom: 1px solid var(--border-primary); }
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
+
+.brand-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; letter-spacing: -0.5px; }
+
+.brand-text { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+
+.sidebar-nav { flex: 1 1 0%; padding: 16px 12px; overflow-y: auto; }
+
+.nav-section { margin-bottom: 24px; }
+
+.nav-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); padding: 0px 12px; margin-bottom: 8px; }
+
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: all var(--transition-fast); cursor: pointer; }
+
+.nav-item:hover { background: var(--bg-glass); color: var(--text-primary); }
+
+.nav-item.active { background: rgba(0, 71, 255, 0.1); color: var(--primary); }
+
+.nav-item svg { width: 18px; height: 18px; opacity: 0.7; }
+
+.nav-item.active svg { opacity: 1; }
+
+.nav-badge { margin-left: auto; background: var(--primary); color: white; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+
+.sidebar-footer { padding: 16px; border-top: 1px solid var(--border-primary); }
+
+.agent-status { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary); }
+
+.status-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); animation: 2s ease 0s infinite normal none running pulse; }
+
+@keyframes pulse { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-text { font-size: 12px; color: var(--text-secondary); }
+
+.status-text strong { color: var(--text-primary); font-weight: 600; }
+
+.main-content { flex: 1 1 0%; margin-left: var(--sidebar-width); display: flex; flex-direction: column; transition: margin-left var(--transition-normal); }
+
+.sidebar.collapsed + .main-content { margin-left: 0px; }
+
+.top-header { height: var(--header-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; padding: 0px 24px; gap: 16px; position: sticky; top: 0px; z-index: 50; }
+
+.menu-toggle { width: 36px; height: 36px; display: none; align-items: center; justify-content: center; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast); }
+
+.menu-toggle:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.search-container { flex: 1 1 0%; max-width: 480px; position: relative; }
+
+.search-input { width: 100%; height: 40px; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); padding: 0px 16px 0px 44px; color: var(--text-primary); font-size: 14px; transition: all var(--transition-fast); }
+
+.search-input::placeholder { color: var(--text-muted); }
+
+.search-input:focus { outline: none; border-color: var(--primary); background: var(--bg-elevated); }
+
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; }
+
+.search-shortcut { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-muted); background: var(--bg-elevated); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-primary); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.header-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: var(--radius-md); color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast); position: relative; }
+
+.header-btn:hover { background: var(--bg-glass); color: var(--text-primary); border-color: var(--border-primary); }
+
+.header-btn svg { width: 20px; height: 20px; }
+
+.notification-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid var(--bg-secondary); }
+
+.demo-badge { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(255, 179, 0, 0.1); border: 1px solid rgba(255, 179, 0, 0.3); border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; color: var(--warning); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.page-content { flex: 1 1 0%; padding: 24px; overflow-y: auto; }
+
+.agent-header { background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; position: relative; overflow: hidden; }
+
+.agent-header::before { content: ""; position: absolute; top: 0px; right: 0px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(0, 71, 255, 0.1), transparent 70%); pointer-events: none; }
+
+.agent-header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+
+.agent-title-section { position: relative; z-index: 1; }
+
+.agent-category { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
+
+.agent-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.agent-subtitle { font-size: 14px; color: var(--text-secondary); }
+
+.agent-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+.agent-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+
+.agent-meta-item.status { color: var(--success); }
+
+.mode-selector { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); }
+
+.mode-label { font-size: 12px; color: var(--text-muted); }
+
+.mode-value { font-size: 12px; font-weight: 600; color: var(--primary); }
+
+.agent-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-primary); }
+
+.metric-card { text-align: center; }
+
+.metric-value { font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -1px; }
+
+.metric-label { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+.agent-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 14px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); text-decoration: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; font-family: inherit; }
+
+.btn-primary { background: var(--primary); color: white; box-shadow: var(--shadow-glow); }
+
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+
+.btn-secondary { background: var(--bg-glass); color: var(--text-primary); border: 1px solid var(--border-secondary); }
+
+.btn-secondary:hover { background: var(--bg-elevated); border-color: var(--text-tertiary); }
+
+.btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+
+.btn-outline:hover { background: rgba(0, 71, 255, 0.1); }
+
+.btn svg { width: 18px; height: 18px; }
+
+.command-center { background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); padding: 40px; text-align: center; margin-bottom: 24px; position: relative; overflow: hidden; }
+
+.command-center::before { content: ""; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(0, 71, 255, 0.08), transparent 60%); pointer-events: none; }
+
+.command-headline { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; position: relative; z-index: 1; }
+
+.command-subheadline { font-size: 16px; color: var(--text-secondary); max-width: 700px; margin: 0px auto 32px; line-height: 1.7; position: relative; z-index: 1; }
+
+.command-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-bottom: 24px; }
+
+.card { background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); overflow: hidden; }
+
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border-primary); }
+
+.card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+
+.card-title svg { width: 16px; height: 16px; color: var(--primary); }
+
+.card-badge { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 8px; border-radius: 4px; background: rgba(0, 71, 255, 0.1); color: var(--primary); }
+
+.card-body { padding: 20px; }
+
+.card-footer { padding: 16px 20px; border-top: 1px solid var(--border-primary); background: var(--bg-glass); }
+
+.col-span-4 { grid-column: span 4; }
+
+.col-span-5 { grid-column: span 5; }
+
+.col-span-6 { grid-column: span 6; }
+
+.col-span-7 { grid-column: span 7; }
+
+.col-span-8 { grid-column: span 8; }
+
+.col-span-12 { grid-column: span 12; }
+
+.activity-list { display: flex; flex-direction: column; gap: 0px; }
+
+.activity-item { display: flex; gap: 12px; padding: 12px 0px; border-bottom: 1px solid var(--border-primary); }
+
+.activity-item:last-child { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+
+.activity-time { font-size: 12px; color: var(--text-muted); font-family: monospace; min-width: 50px; }
+
+.activity-content { flex: 1 1 0%; }
+
+.activity-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+
+.activity-detail { font-size: 12px; color: var(--text-tertiary); }
+
+.activity-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.activity-icon.blue { background: rgba(0, 71, 255, 0.1); color: var(--primary); }
+
+.activity-icon.green { background: rgba(0, 200, 83, 0.1); color: var(--success); }
+
+.activity-icon.orange { background: rgba(255, 179, 0, 0.1); color: var(--warning); }
+
+.activity-icon svg { width: 16px; height: 16px; }
+
+.simulator-container { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.chat-container { background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border-primary); display: flex; flex-direction: column; height: 450px; }
+
+.chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; justify-content: space-between; }
+
+.chat-title { font-size: 14px; font-weight: 600; }
+
+.chat-status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--success); }
+
+.chat-messages { flex: 1 1 0%; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+.message { max-width: 85%; padding: 12px 16px; border-radius: var(--radius-md); font-size: 14px; line-height: 1.5; }
+
+.message.customer { background: var(--bg-elevated); border: 1px solid var(--border-primary); align-self: flex-start; }
+
+.message.agent { background: rgba(0, 71, 255, 0.1); border: 1px solid rgba(0, 71, 255, 0.2); align-self: flex-end; }
+
+.message-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; color: var(--text-muted); }
+
+.message.agent .message-label { color: var(--primary); }
+
+.chat-input-container { padding: 16px 20px; border-top: 1px solid var(--border-primary); }
+
+.chat-input-wrapper { display: flex; gap: 12px; }
+
+.chat-input { flex: 1 1 0%; height: 44px; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); padding: 0px 16px; color: var(--text-primary); font-size: 14px; }
+
+.chat-input:focus { outline: none; border-color: var(--primary); }
+
+.chat-send-btn { width: 44px; height: 44px; background: var(--primary); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: var(--radius-md); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--transition-fast); }
+
+.chat-send-btn:hover { background: var(--primary-light); }
+
+.analysis-panel { background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border-primary); overflow: hidden; }
+
+.analysis-header { padding: 16px 20px; border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; gap: 10px; }
+
+.analysis-icon { width: 32px; height: 32px; background: rgba(0, 71, 255, 0.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--primary); }
+
+.analysis-title { font-size: 14px; font-weight: 600; }
+
+.analysis-body { padding: 20px; }
+
+.analysis-section { margin-bottom: 20px; }
+
+.analysis-section:last-child { margin-bottom: 0px; }
+
+.analysis-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px; }
+
+.analysis-value { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+
+.analysis-value.highlight { color: var(--primary); }
+
+.analysis-value.success { color: var(--success); }
+
+.analysis-value.warning { color: var(--warning); }
+
+.score-container { display: flex; align-items: center; gap: 20px; padding: 20px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary); }
+
+.score-circle { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(
+                var(--primary) calc(var(--score) * 1%),
+                var(--bg-elevated) 0
+            ); display: flex; align-items: center; justify-content: center; position: relative; }
+
+.score-circle::before { content: ""; position: absolute; width: 64px; height: 64px; background: var(--bg-secondary); border-radius: 50%; }
+
+.score-value { position: relative; font-size: 22px; font-weight: 700; color: var(--text-primary); }
+
+.score-info { flex: 1 1 0%; }
+
+.score-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+
+.score-desc { font-size: 12px; color: var(--text-tertiary); }
+
+.signal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.signal-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg-glass); border-radius: var(--radius-sm); border: 1px solid var(--border-primary); }
+
+.signal-name { font-size: 13px; color: var(--text-secondary); }
+
+.signal-value { font-size: 12px; font-weight: 600; }
+
+.signal-value.strong { color: var(--success); }
+
+.signal-value.moderate { color: var(--warning); }
+
+.signal-value.weak { color: var(--danger); }
+
+.action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+.action-btn { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast); }
+
+.action-btn:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-secondary); }
+
+.action-btn.primary { background: rgba(0, 71, 255, 0.1); border-color: rgba(0, 71, 255, 0.3); color: var(--primary); }
+
+.action-btn.primary:hover { background: rgba(0, 71, 255, 0.2); }
+
+.action-btn svg { width: 16px; height: 16px; }
+
+.strategy-section { grid-column: span 12; }
+
+.strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+.strategy-card { background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); padding: 20px; transition: all var(--transition-fast); }
+
+.strategy-card:hover { border-color: var(--border-secondary); background: var(--bg-elevated); }
+
+.strategy-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+
+.strategy-icon.blue { background: rgba(0, 71, 255, 0.1); color: var(--primary); }
+
+.strategy-icon.green { background: rgba(0, 200, 83, 0.1); color: var(--success); }
+
+.strategy-icon.orange { background: rgba(255, 179, 0, 0.1); color: var(--warning); }
+
+.strategy-icon.purple { background: rgba(156, 39, 176, 0.1); color: rgb(156, 39, 176); }
+
+.strategy-icon svg { width: 22px; height: 22px; }
+
+.strategy-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.strategy-desc { font-size: 13px; color: var(--text-tertiary); line-height: 1.6; }
+
+.how-it-works { margin-bottom: 40px; }
+
+.section-header { text-align: center; margin-bottom: 40px; }
+
+.section-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 12px; }
+
+.section-title { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 16px; }
+
+.section-desc { font-size: 16px; color: var(--text-secondary); max-width: 600px; margin: 0px auto; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+
+.step-card { text-align: center; padding: 32px 24px; background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); position: relative; transition: all var(--transition-fast); }
+
+.step-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+
+.step-number { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+
+.step-icon { width: 56px; height: 56px; background: rgba(0, 71, 255, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin: 0px auto 20px; color: var(--primary); }
+
+.step-icon svg { width: 26px; height: 26px; }
+
+.step-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+
+.step-desc { font-size: 13px; color: var(--text-tertiary); line-height: 1.6; }
+
+.perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+
+.perf-card { background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: var(--radius-lg); padding: 24px; text-align: center; }
+
+.perf-icon { width: 48px; height: 48px; background: var(--bg-glass); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin: 0px auto 16px; color: var(--primary); }
+
+.perf-value { font-size: 32px; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
+
+.perf-label { font-size: 12px; color: var(--text-tertiary); }
+
+.perf-change { font-size: 12px; font-weight: 600; margin-top: 8px; }
+
+.perf-change.positive { color: var(--success); }
+
+.perf-change.negative { color: var(--danger); }
+
+.value-section { background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); padding: 60px; margin-bottom: 40px; position: relative; overflow: hidden; }
+
+.value-section::before { content: ""; position: absolute; bottom: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 71, 255, 0.1), transparent 60%); pointer-events: none; }
+
+.value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+
+.value-item { position: relative; z-index: 1; }
+
+.value-icon { width: 48px; height: 48px; background: rgba(0, 71, 255, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--primary); }
+
+.value-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+
+.value-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+.footer { background: var(--bg-secondary); border-top: 1px solid var(--border-primary); padding: 60px 24px 40px; margin-top: auto; }
+
+.footer-content { max-width: 1200px; margin: 0px auto; }
+
+.footer-top { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 48px; }
+
+.footer-brand { max-width: 300px; }
+
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+.footer-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+
+.footer-logo-text { font-size: 20px; font-weight: 700; }
+
+.footer-tagline { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+
+.footer-philosophy { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+
+.footer-column h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary); margin-bottom: 20px; }
+
+.footer-links { list-style: none; }
+
+.footer-links li { margin-bottom: 12px; }
+
+.footer-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+
+.footer-links a:hover { color: var(--text-primary); }
+
+.footer-bottom { padding-top: 32px; border-top: 1px solid var(--border-primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+.footer-copyright { font-size: 13px; color: var(--text-muted); }
+
+.footer-legal { display: flex; gap: 24px; }
+
+.footer-legal a { font-size: 13px; color: var(--text-tertiary); text-decoration: none; transition: color var(--transition-fast); }
+
+.footer-legal a:hover { color: var(--text-primary); }
+
+.cta-section { text-align: center; padding: 60px 40px; background: linear-gradient(135deg, rgba(0, 71, 255, 0.08), rgba(0, 71, 255, 0.02)); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); margin-bottom: 40px; position: relative; overflow: hidden; }
+
+.cta-section::before { content: ""; position: absolute; top: 0px; left: 50%; transform: translateX(-50%); width: 600px; height: 200px; background: radial-gradient(rgba(0, 71, 255, 0.1), transparent 70%); pointer-events: none; }
+
+.cta-title { font-size: 28px; font-weight: 800; margin-bottom: 16px; position: relative; z-index: 1; }
+
+.cta-desc { font-size: 16px; color: var(--text-secondary); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+
+.cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+.modal-overlay { position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all var(--transition-normal); }
+
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal { background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: var(--radius-xl); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; transform: scale(0.95) translateY(20px); transition: transform var(--transition-normal); }
+
+.modal-overlay.active .modal { transform: scale(1) translateY(0px); }
+
+.modal-header { padding: 24px; border-bottom: 1px solid var(--border-primary); display: flex; justify-content: space-between; align-items: center; }
+
+.modal-title { font-size: 18px; font-weight: 700; }
+
+.modal-close { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-sm); color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast); }
+
+.modal-close:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.modal-body { padding: 24px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
+
+.form-input, .form-select, .form-textarea { width: 100%; background: var(--bg-glass); border: 1px solid var(--border-primary); border-radius: var(--radius-md); padding: 12px 16px; color: var(--text-primary); font-size: 14px; font-family: inherit; transition: all var(--transition-fast); }
+
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); background: var(--bg-elevated); }
+
+.form-textarea { min-height: 100px; resize: vertical; }
+
+.form-select { cursor: pointer; }
+
+.modal-footer { padding: 20px 24px; border-top: 1px solid var(--border-primary); display: flex; justify-content: flex-end; gap: 12px; }
+
+.command-palette { position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: flex; align-items: flex-start; justify-content: center; padding-top: 15vh; z-index: 1001; opacity: 0; visibility: hidden; transition: all var(--transition-fast); }
+
+.command-palette.active { opacity: 1; visibility: visible; }
+
+.command-box { width: 100%; max-width: 560px; background: var(--bg-secondary); border: 1px solid var(--border-secondary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); transform: scale(0.95) translateY(-10px); transition: transform var(--transition-fast); }
+
+.command-palette.active .command-box { transform: scale(1) translateY(0px); }
+
+.command-input-wrapper { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border-primary); gap: 12px; }
+
+.command-input-wrapper svg { width: 20px; height: 20px; color: var(--text-muted); }
+
+.command-input { flex: 1 1 0%; background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--text-primary); font-size: 16px; outline: none; }
+
+.command-input::placeholder { color: var(--text-muted); }
+
+.command-list { max-height: 320px; overflow-y: auto; padding: 8px; }
+
+.command-group-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); padding: 12px 12px 8px; }
+
+.command-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); }
+
+.command-item:hover { background: var(--bg-elevated); }
+
+.command-item-icon { width: 32px; height: 32px; background: var(--bg-glass); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+
+.command-item-icon svg { width: 16px; height: 16px; }
+
+.command-item-content { flex: 1 1 0%; }
+
+.command-item-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+
+.command-item-desc { font-size: 12px; color: var(--text-tertiary); }
+
+.command-item-shortcut { font-size: 11px; color: var(--text-muted); background: var(--bg-glass); padding: 4px 8px; border-radius: 4px; }
+
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 1002; display: flex; flex-direction: column; gap: 12px; }
+
+.toast { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--bg-elevated); border: 1px solid var(--border-secondary); border-radius: var(--radius-md); box-shadow: var(--shadow-md); transform: translateX(120%); transition: transform var(--transition-normal); max-width: 360px; }
+
+.toast.show { transform: translateX(0px); }
+
+.toast-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.toast-icon.success { background: rgba(0, 200, 83, 0.1); color: var(--success); }
+
+.toast-icon.info { background: rgba(0, 71, 255, 0.1); color: var(--primary); }
+
+.toast-icon.warning { background: rgba(255, 179, 0, 0.1); color: var(--warning); }
+
+.toast-content { flex: 1 1 0%; }
+
+.toast-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+
+.toast-message { font-size: 13px; color: var(--text-secondary); }
+
+.toast-close { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: var(--text-muted); cursor: pointer; padding: 4px; }
+
+@media (max-width: 1200px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .col-span-4, .col-span-5, .col-span-6, .col-span-7, .col-span-8 { grid-column: span 1; }
+  .simulator-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 992px) {
+  .footer-top { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0px); }
+  .main-content { margin-left: 0px; }
+  .menu-toggle { display: flex; }
+  .agent-title { font-size: 22px; }
+  .command-headline { font-size: 26px; }
+  .section-title { font-size: 26px; }
+  .value-section { padding: 40px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-brand { max-width: none; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .page-content { padding: 16px; }
+  .agent-header { padding: 20px; }
+  .command-center { padding: 24px; }
+  .btn { padding: 10px 18px; font-size: 13px; }
+  .perf-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: 1fr; }
+}
+
+.sidebar-overlay { position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.6); z-index: 99; opacity: 0; visibility: hidden; transition: all var(--transition-normal); }
+
+.sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+.demo-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 8px; background: rgba(255, 179, 0, 0.1); border: 1px solid rgba(255, 179, 0, 0.2); color: var(--warning); border-radius: 4px; }
+
+.fade-in { animation: 0.5s ease 0s 1 normal forwards running fadeIn; }
+
+@keyframes fadeIn { 
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+/* ============================================================
+   ORIONPULSE — SALES NEGOTIATION AGENT / PRODUCTION UPGRADE
+   Keeps the original structure and content, adds premium UX,
+   accessibility, responsive polish and interaction states.
+   ============================================================ */
+:root{
+  --primary:#6d7cff;
+  --primary-light:#8b96ff;
+  --primary-dark:#4c5be8;
+  --accent:#b8c0ff;
+  --success:#31d59a;
+  --warning:#ffca62;
+  --danger:#ff6b7a;
+  --bg-primary:#050505;
+  --bg-secondary:#08090b;
+  --bg-tertiary:#0d0f13;
+  --bg-elevated:#12151b;
+  --bg-glass:rgba(255,255,255,.045);
+  --border-primary:rgba(255,255,255,.075);
+  --border-secondary:rgba(255,255,255,.13);
+  --shadow-glow:0 0 60px rgba(109,124,255,.16);
+}
+body{
+  background:
+    radial-gradient(900px 520px at 72% -10%,rgba(109,124,255,.12),transparent 60%),
+    radial-gradient(700px 500px at 10% 70%,rgba(99,102,241,.055),transparent 60%),
+    var(--bg-primary);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.23;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+.sidebar{
+  background:rgba(7,8,10,.88);
+  backdrop-filter:blur(20px) saturate(130%);
+  box-shadow:20px 0 60px rgba(0,0,0,.18);
+}
+.brand-logo{
+  background:linear-gradient(145deg,#8b96ff,#4c5be8 70%);
+  box-shadow:0 0 28px rgba(109,124,255,.28);
+}
+.nav-item.active{
+  color:#aeb6ff;
+  background:linear-gradient(90deg,rgba(109,124,255,.14),rgba(109,124,255,.035));
+  box-shadow:inset 2px 0 0 #7b88ff;
+}
+.top-header{
+  background:rgba(7,8,10,.76);
+  backdrop-filter:blur(18px);
+}
+.search-input,.chat-input,.form-input,.form-select,.form-textarea{
+  background:rgba(255,255,255,.035)!important;
+  border-color:rgba(255,255,255,.09)!important;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.search-input:focus,.chat-input:focus,.form-input:focus,.form-select:focus,.form-textarea:focus{
+  outline:none!important;
+  border-color:rgba(139,150,255,.72)!important;
+  background:rgba(255,255,255,.055)!important;
+  box-shadow:0 0 0 4px rgba(109,124,255,.09),0 0 28px rgba(109,124,255,.07);
+}
+.btn-primary{
+  background:linear-gradient(135deg,#7c88ff,#5564ec)!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 8px 28px rgba(76,91,232,.24);
+}
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 34px rgba(76,91,232,.34);
+}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.card,.metric-card,.feature-card,.step-card,.hero-panel,.chat-panel{
+  border-color:rgba(255,255,255,.085)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.018))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.18);
+}
+.card:hover,.metric-card:hover,.feature-card:hover,.step-card:hover{
+  border-color:rgba(139,150,255,.24)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.24),0 0 34px rgba(109,124,255,.05);
+}
+.hero-section{
+  position:relative;
+}
+.hero-section::after{
+  content:"";position:absolute;width:520px;height:320px;right:0;top:10px;
+  background:radial-gradient(circle,rgba(109,124,255,.13),transparent 67%);
+  pointer-events:none;filter:blur(8px);
+}
+.ai-response,.message.ai{
+  border-left:2px solid rgba(139,150,255,.7);
+}
+.status-indicator{background:var(--success)!important;box-shadow:0 0 14px rgba(49,213,154,.65)!important}
+.command-palette{backdrop-filter:blur(12px);background:rgba(0,0,0,.68)!important}
+.command-box{
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 70px rgba(109,124,255,.12)!important;
+}
+.toast{
+  border:1px solid rgba(255,255,255,.1)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.4)!important;
+  backdrop-filter:blur(14px);
+}
+.modal-overlay{backdrop-filter:blur(8px)}
+.modal{
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 35px 120px rgba(0,0,0,.7),0 0 80px rgba(109,124,255,.1)!important;
+}
+.kbd{border-color:rgba(255,255,255,.12)!important;background:rgba(255,255,255,.05)!important}
+[data-tooltip]{position:relative}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+::selection{background:rgba(109,124,255,.35);color:#fff}
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0!important}
+  .menu-toggle{display:flex!important}
+  .sidebar-overlay.visible{display:block!important;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+</style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="brand">
+                    <div class="brand-logo">OP</div>
+                    <span class="brand-text">OrionPulse</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Workspace</div>
+                    <a href="#" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                        Overview
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                        Negotiations
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                        Deals
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+                        Contacts
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path></svg>
+                        Accounts
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Intelligence</div>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                        Deal Analysis
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                        Performance
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        Objections
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        Playbooks
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        Integrations
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="agent-status">
+                    <div class="status-indicator"></div>
+                    <div class="status-text">
+                        <strong>Agent Active</strong><br>
+                        Assistance Mode
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                    <input type="text" class="search-input" placeholder="Search negotiations, deals, contacts..." id="searchInput">
+                    <span class="search-shortcut">⌘K</span>
+                </div>
+                <div class="header-actions">
+                    <div class="demo-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        Demo Mode
+                    </div>
+                    <button class="header-btn" title="Notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 01-3.46 0"></path></svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="header-btn" title="Help">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"></path><circle cx="12" cy="17" r="0.5"></circle></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Agent Header -->
+                <div class="agent-header fade-in">
+                    <div class="agent-header-top">
+                        <div class="agent-title-section">
+                            <div class="agent-category">Sales Agents / Negotiation Intelligence</div>
+                            <h1 class="agent-title">AI NEGOTIATION AGENT</h1>
+                            <p class="agent-subtitle">Deal Strategy &amp; Closing Intelligence</p>
+                        </div>
+                        <div class="agent-meta">
+                            <div class="agent-meta-item status">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><circle cx="12" cy="12" r="10"></circle></svg>
+                                Operational
+                            </div>
+                            <div class="agent-meta-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Agent ID: OP-NEG-AGENT-001
+                            </div>
+                            <div class="mode-selector">
+                                <span class="mode-label">Mode:</span>
+                                <span class="mode-value">Assistance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-metrics">
+                        <div class="metric-card">
+                            <div class="metric-value">24</div>
+                            <div class="metric-label">Active Deals</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">$2.4M</div>
+                            <div class="metric-label">Pipeline Value</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">78%</div>
+                            <div class="metric-label">Win Rate</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">6</div>
+                            <div class="metric-label">Closing Today</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">At Risk</div>
+                        </div>
+                    </div>
+                    <div class="agent-actions">
+                        <button class="btn btn-primary" id="startNegotiationBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Start Negotiation Analysis
+                        </button>
+                        <button class="btn btn-secondary" id="runDemoBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"></path><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"></path><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"></path><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"></path><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"></path><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"></path><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"></path></svg>
+                            Run Demo
+                        </button>
+                        <button class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+                            Configure
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Command Center -->
+                <div class="command-center fade-in">
+                    <h2 class="command-headline">CLOSE DEALS WITH AI-POWERED NEGOTIATION INTELLIGENCE</h2>
+                    <p class="command-subheadline">An intelligent negotiation assistant that analyzes deal dynamics, predicts objections, crafts winning responses, and guides your team to successful closes with real-time strategic recommendations.</p>
+                    <div class="command-cta">
+                        <button class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                            Analyze New Deal
+                        </button>
+                        <button class="btn btn-secondary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                            See How It Works
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Negotiation Simulator -->
+                <div class="simulator-container fade-in" style="margin-bottom: 24px;">
+                    <!-- Chat Container -->
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-title">Negotiation Simulator</div>
+                            <div class="chat-status">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="8" height="8"><circle cx="12" cy="12" r="10"></circle></svg>
+                                Live Analysis
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message customer">
+                                <div class="message-label">Prospect</div>
+                                "We like your solution, but the $45,000 annual pricing is significantly higher than our budget. Our CFO has approved $32,000 maximum. Can you work with that?"
+                            </div>
+                            <div class="message agent">
+                                <div class="message-label">AI Negotiation Agent</div>
+                                Analysis complete. This is a high-value opportunity with strong buying signals. The budget objection appears soft — they've already gained CFO approval, indicating internal alignment. Recommended response strategy prepared.
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input" placeholder="Enter prospect statement or objection..." id="chatInput">
+                                <button class="chat-send-btn" id="sendBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Panel -->
+                    <div class="analysis-panel">
+                        <div class="analysis-header">
+                            <div class="analysis-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+                            </div>
+                            <div class="analysis-title">Deal Intelligence</div>
+                            <div class="demo-indicator">Simulated</div>
+                        </div>
+                        <div class="analysis-body">
+                            <!-- Score -->
+                            <div class="score-container" style="margin-bottom: 20px; --score: 76;">
+                                <div class="score-circle">
+                                    <span class="score-value">76</span>
+                                </div>
+                                <div class="score-info">
+                                    <div class="score-title">Deal Win Probability</div>
+                                    <div class="score-desc">Based on objection type, engagement signals, and buyer behavior patterns.</div>
+                                </div>
+                            </div>
+
+                            <!-- Signals -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Negotiation Signals</div>
+                                <div class="signal-grid">
+                                    <div class="signal-item">
+                                        <span class="signal-name">Buy Intent</span>
+                                        <span class="signal-value strong">Strong</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Urgency</span>
+                                        <span class="signal-value moderate">Moderate</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Authority</span>
+                                        <span class="signal-value strong">Confirmed</span>
+                                    </div>
+                                    <div class="signal-item">
+                                        <span class="signal-name">Budget</span>
+                                        <span class="signal-value moderate">Flexible</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommended Response -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Recommended Strategy</div>
+                                <div class="analysis-value highlight">Value-Based Justification</div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="analysis-section">
+                                <div class="analysis-label">Quick Actions</div>
+                                <div class="action-grid">
+                                    <button class="action-btn primary">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                                        Get Response
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                        View Playbook
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"></path><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"></path><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"></path></svg>
+                                        Simulate
+                                    </button>
+                                    <button class="action-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+                                        Assign Rep
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Cards -->
+                <div class="card strategy-section fade-in" style="margin-bottom: 24px;">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            AI-Recommended Strategies
+                        </div>
+                        <div class="card-badge">4 Strategies</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="strategy-grid">
+                            <div class="strategy-card">
+                                <div class="strategy-icon blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                                </div>
+                                <div class="strategy-title">Value Stack Response</div>
+                                <div class="strategy-desc">Reframe the conversation around ROI and total value delivered rather than competing on price alone. Show 3-year cost savings.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon green">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <div class="strategy-title">Tiered Packaging</div>
+                                <div class="strategy-desc">Offer a reduced-scope package at $35K that meets core needs, with clear upgrade path to full solution.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon orange">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </div>
+                                <div class="strategy-title">Payment Structuring</div>
+                                <div class="strategy-desc">Propose quarterly payments or delayed billing start to ease budget constraints while maintaining annual value.</div>
+                            </div>
+                            <div class="strategy-card">
+                                <div class="strategy-icon purple">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+                                </div>
+                                <div class="strategy-title">Executive Sponsor Call</div>
+                                <div class="strategy-desc">Escalate to executive level to unlock additional budget approval or strategic priority re-alignment.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Live Activity -->
+                    <div class="card col-span-5">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                Agent Activity
+                            </div>
+                            <div class="demo-indicator">Demo</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="activityList">
+                                <div class="activity-item">
+                                    <div class="activity-icon blue">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                                    </div>
+                                    <div class="activity-time">10:42</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">New objection detected</div>
+                                        <div class="activity-detail">Budget constraint identified in TechCorp deal</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon green">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    </div>
+                                    <div class="activity-time">10:41</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Strategy recommended</div>
+                                        <div class="activity-detail">Value justification playbook suggested</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon blue">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                    </div>
+                                    <div class="activity-time">10:40</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Deal analysis started</div>
+                                        <div class="activity-detail">Analyzing pricing objection patterns</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon orange">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                    </div>
+                                    <div class="activity-time">10:38</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Risk signal detected</div>
+                                        <div class="activity-detail">Competitor mention in DataFlow negotiation</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon green">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    </div>
+                                    <div class="activity-time">10:35</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Follow-up scheduled</div>
+                                        <div class="activity-detail">CloudSoft proposal review in 2 hours</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Summary -->
+                    <div class="card col-span-7">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                Today's Negotiations
+                            </div>
+                            <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 12px;">View All</button>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary);">
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">TechCorp Enterprise Deal</div>
+                                        <div style="font-size: 13px; color: var(--text-tertiary);">Budget objection • $45K ARR</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 13px; font-weight: 600; color: var(--warning);">In Progress</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">76% win probability</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary);">
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">DataFlow Analytics</div>
+                                        <div style="font-size: 13px; color: var(--text-tertiary);">Competitor comparison • $28K ARR</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 13px; font-weight: 600; color: var(--danger);">At Risk</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">42% win probability</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary);">
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">CloudSoft Solutions</div>
+                                        <div style="font-size: 13px; color: var(--text-tertiary);">Contract terms • $62K ARR</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 13px; font-weight: 600; color: var(--success);">Likely Close</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">91% win probability</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-glass); border-radius: var(--radius-md); border: 1px solid var(--border-primary);">
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">RetailMax Group</div>
+                                        <div style="font-size: 13px; color: var(--text-tertiary);">Pricing negotiation • $38K ARR</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Scheduled</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">2:30 PM Today</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="how-it-works fade-in">
+                    <div class="section-header">
+                        <div class="section-tag">Process</div>
+                        <h2 class="section-title">HOW YOUR AI NEGOTIATION AGENT WORKS</h2>
+                        <p class="section-desc">From initial objection to successful close, your AI negotiation partner guides every step.</p>
+                    </div>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </div>
+                            <h3 class="step-title">Detect</h3>
+                            <p class="step-desc">Identify objection patterns and negotiation signals in real-time.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+                            </div>
+                            <h3 class="step-title">Analyze</h3>
+                            <p class="step-desc">Assess buyer psychology, deal dynamics, and competitive positioning.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            </div>
+                            <h3 class="step-title">Strategize</h3>
+                            <p class="step-desc">Generate tailored response strategies and negotiation playbooks.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                            </div>
+                            <h3 class="step-title">Respond</h3>
+                            <p class="step-desc">Craft compelling counter-offers and value-based responses.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <h3 class="step-title">Close</h3>
+                            <p class="step-desc">Guide to successful deal closure with optimal terms.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">6</div>
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                            </div>
+                            <h3 class="step-title">Learn</h3>
+                            <p class="step-desc">Capture outcomes and continuously improve negotiation intelligence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Dashboard -->
+                <div class="fade-in" style="margin-bottom: 40px;">
+                    <div class="section-header">
+                        <div class="section-tag">Analytics</div>
+                        <h2 class="section-title">NEGOTIATION PERFORMANCE</h2>
+                    </div>
+                    <div class="perf-grid">
+                        <div class="perf-card">
+                            <div class="perf-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <div class="perf-value">78%</div>
+                            <div class="perf-label">Win Rate</div>
+                            <div class="perf-change positive">↑ 12% vs last quarter</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg>
+                            </div>
+                            <div class="perf-value">$2.4M</div>
+                            <div class="perf-label">Pipeline Value</div>
+                            <div class="perf-change positive">↑ $340K added</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <div class="perf-value">4.2d</div>
+                            <div class="perf-label">Avg Close Time</div>
+                            <div class="perf-change positive">↓ 1.8 days faster</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                            </div>
+                            <div class="perf-value">847</div>
+                            <div class="perf-label">Objections Handled</div>
+                            <div class="perf-change positive">92% resolution rate</div>
+                        </div>
+                        <div class="perf-card">
+                            <div class="perf-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                            </div>
+                            <div class="perf-value">96%</div>
+                            <div class="perf-label">Strategy Accuracy</div>
+                            <div class="perf-change positive">↑ 4% improvement</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Value Section -->
+                <div class="value-section fade-in">
+                    <div class="section-header" style="margin-bottom: 48px;">
+                        <div class="section-tag">Business Value</div>
+                        <h2 class="section-title">WHY AI-POWERED NEGOTIATION</h2>
+                    </div>
+                    <div class="value-grid">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <h3 class="value-title">Close More Deals</h3>
+                            <p class="value-desc">AI-powered objection handling increases win rates by identifying the perfect response strategy for every situation.</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg>
+                            </div>
+                            <h3 class="value-title">Protect Margins</h3>
+                            <p class="value-desc">Data-driven negotiation prevents unnecessary discounting while maintaining deal velocity and customer satisfaction.</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <h3 class="value-title">Accelerate Cycles</h3>
+                            <p class="value-desc">Real-time analysis and instant strategy recommendations reduce negotiation time and close deals faster.</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+                            </div>
+                            <h3 class="value-title">Scale Expertise</h3>
+                            <p class="value-desc">Every rep negotiates like your best closer with AI-guided playbooks and real-time coaching.</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+                            </div>
+                            <h3 class="value-title">Build Intelligence</h3>
+                            <p class="value-desc">Continuous learning from every negotiation creates compounding competitive advantage over time.</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                            </div>
+                            <h3 class="value-title">Predict Outcomes</h3>
+                            <p class="value-desc">Accurate deal scoring and risk detection enables proactive intervention before opportunities are lost.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section fade-in">
+                    <h2 class="cta-title">READY TO TRANSFORM YOUR SALES NEGOTIATIONS?</h2>
+                    <p class="cta-desc">Connect your CRM and start closing more deals with AI-powered negotiation intelligence.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" id="buildWorkforceBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            BUILD MY AI WORKFORCE
+                        </button>
+                        <button class="btn btn-outline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            BOOK A DEMO
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <div class="footer-logo">
+                                <div class="footer-logo-icon">OP</div>
+                                <span class="footer-logo-text">OrionPulse</span>
+                            </div>
+                            <p class="footer-tagline">Build an AI Workforce for your business. Specialized agents that understand, decide, act, and continuously improve.</p>
+                            <p class="footer-philosophy">PRECISION IS THE NEW LUXURY.</p>
+                        </div>
+                        <div class="footer-column">
+                            <h4>AI Workforce</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Negotiation Agent</a></li>
+                                <li><a href="#">Appointment Setter</a></li>
+                                <li><a href="#">Lead Qualifier</a></li>
+                                <li><a href="#">CRM Agent</a></li>
+                                <li><a href="#">Follow-Up Agent</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Platform</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Intelligence</a></li>
+                                <li><a href="#">Automation</a></li>
+                                <li><a href="#">Integrations</a></li>
+                                <li><a href="#">Reports</a></li>
+                                <li><a href="#">API</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Contact</h4>
+                            <ul class="footer-links">
+                                <li><a href="mailto:service@orionpulse.co.in">service@orionpulse.co.in</a></li>
+                                <li><a href="tel:+919862903690">+91 98629 03690</a></li>
+                                <li><a href="#">Request Demo</a></li>
+                                <li><a href="#">Custom Deployment</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p class="footer-copyright">© 2026 OrionPulse Technologies OPC Private Limited. All rights reserved.</p>
+                        <div class="footer-legal">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Lead Capture Modal -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Build Your AI Workforce</h3>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" placeholder="Your name" required="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Business Name *</label>
+                        <input type="text" class="form-input" placeholder="Company name" required="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Business Email *</label>
+                        <input type="email" class="form-input" placeholder="you@company.com" required="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Industry</label>
+                        <select class="form-select">
+                            <option value="">Select industry</option>
+                            <option value="saas">SaaS / Software</option>
+                            <option value="services">Professional Services</option>
+                            <option value="agency">Agency</option>
+                            <option value="retail">Retail / E-commerce</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Primary Challenge</label>
+                        <textarea class="form-textarea" placeholder="What negotiation challenges are you looking to solve?"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelModal">Cancel</button>
+                <button class="btn btn-primary" id="submitLead">Request My AI Workforce Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette -->
+    <div class="command-palette" id="commandPalette">
+        <div class="command-box">
+            <div class="command-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                <input type="text" class="command-input" placeholder="Search commands..." id="commandInput">
+            </div>
+            <div class="command-list">
+                <div class="command-group-title">Actions</div>
+                <div class="command-item" data-action="analyze">
+                    <div class="command-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+                    </div>
+                    <div class="command-item-content">
+                        <div class="command-item-title">Analyze New Deal</div>
+                        <div class="command-item-desc">Start negotiation analysis</div>
+                    </div>
+                </div>
+                <div class="command-item" data-action="playbook">
+                    <div class="command-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </div>
+                    <div class="command-item-content">
+                        <div class="command-item-title">Open Playbook</div>
+                        <div class="command-item-desc">View negotiation strategies</div>
+                    </div>
+                </div>
+                <div class="command-item" data-action="demo">
+                    <div class="command-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <div class="command-item-content">
+                        <div class="command-item-title">Run Demo</div>
+                        <div class="command-item-desc">Start demo simulation</div>
+                    </div>
+                </div>
+                <div class="command-group-title">Navigation</div>
+                <div class="command-item" data-action="deals">
+                    <div class="command-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                    </div>
+                    <div class="command-item-content">
+                        <div class="command-item-title">View Deals</div>
+                        <div class="command-item-desc">See all active negotiations</div>
+                    </div>
+                </div>
+                <div class="command-item" data-action="reports">
+                    <div class="command-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                    </div>
+                    <div class="command-item-content">
+                        <div class="command-item-title">Performance Reports</div>
+                        <div class="command-item-desc">View analytics dashboard</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    
+
+
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Configuration ----------
+     Keep secrets OUT of this file. If you connect a backend,
+     set FORM_ENDPOINT to your own HTTPS endpoint. */
+  const CONFIG = Object.freeze({
+    FORM_ENDPOINT: '',
+    STORAGE_KEY: 'orionpulse_negotiation_agent_v1'
+  });
+
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const state = { demoRunning:false, messages:0 };
+
+  function toast(message, type='info'){
+    const box = $('#toastContainer');
+    if(!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.setAttribute('role','status');
+    el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+    box.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(()=>el.remove(),250);
+    }, 3600);
+  }
+
+  function escapeHtml(v=''){
+    return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  }
+
+  function scrollToId(id){
+    const el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  // Mobile navigation
+  const sidebar=$('#sidebar'), overlay=$('#sidebarOverlay');
+  function toggleSidebar(force){
+    const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open',open);
+    overlay?.classList.toggle('visible',open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  $('#menuToggle')?.addEventListener('click',()=>toggleSidebar());
+  overlay?.addEventListener('click',()=>toggleSidebar(false));
+  $$('.nav-item').forEach(item=>{
+    item.addEventListener('click',e=>{
+      const text=item.textContent.trim().toLowerCase();
+      $$('.nav-item').forEach(n=>n.classList.remove('active'));
+      item.classList.add('active');
+      if(text.includes('negotiation') || text.includes('overview')) scrollToId('workspace');
+      else if(text.includes('deal')) scrollToId('performance');
+      else if(text.includes('contact')) openLeadModal();
+      else if(text.includes('report')) scrollToId('performance');
+      toggleSidebar(false);
+    });
+  });
+
+  // Search / command palette
+  const palette=$('#commandPalette'), cmdInput=$('#commandInput');
+  function openPalette(){ palette?.classList.add('active'); cmdInput?.focus(); }
+  function closePalette(){ palette?.classList.remove('active'); }
+  $('#searchInput')?.addEventListener('focus',openPalette);
+  $('#searchInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openPalette();}});
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
+    if(e.key==='Escape'){closePalette();closeLeadModal();toggleSidebar(false);}
+  });
+  palette?.addEventListener('click',e=>{if(e.target===palette) closePalette();});
+  cmdInput?.addEventListener('input',()=>{
+    const q=cmdInput.value.toLowerCase().trim();
+    $$('.command-item').forEach(i=>i.style.display=i.textContent.toLowerCase().includes(q)?'flex':'none');
+  });
+  $$('.command-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      const action=item.dataset.action;
+      closePalette();
+      if(action==='analyze') startAnalysis();
+      if(action==='playbook'){ toast('Negotiation playbook opened — strategy library ready.'); scrollToId('how-it-works'); }
+      if(action==='demo') runDemo();
+      if(action==='deals'){ toast('12 active negotiations loaded.'); scrollToId('performance'); }
+      if(action==='reports'){ scrollToId('performance'); }
+    });
+  });
+
+  // Lead modal
+  const modal=$('#leadModal');
+  function openLeadModal(){modal?.classList.add('active'); setTimeout(()=>$('#businessName')?.focus(),100);}
+  function closeLeadModal(){modal?.classList.remove('active');}
+  $('#buildWorkforceBtn')?.addEventListener('click',openLeadModal);
+  $('#closeModal')?.addEventListener('click',closeLeadModal);
+  $('#cancelModal')?.addEventListener('click',closeLeadModal);
+  modal?.addEventListener('click',e=>{if(e.target===modal) closeLeadModal();});
+
+  async function submitLead(){
+    const form=$('#leadForm');
+    if(!form) return;
+    if(!form.checkValidity()){form.reportValidity();return;}
+    const data=Object.fromEntries(new FormData(form).entries());
+    data.createdAt=new Date().toISOString();
+    const btn=$('#submitLead');
+    btn.disabled=true; btn.textContent='Preparing your plan…';
+    try{
+      if(CONFIG.FORM_ENDPOINT){
+        const res=await fetch(CONFIG.FORM_ENDPOINT,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(data)
+        });
+        if(!res.ok) throw new Error('Submission failed');
+      }else{
+        const saved=JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)||'[]');
+        saved.push(data);
+        localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(saved.slice(-20)));
+      }
+      closeLeadModal();
+      form.reset();
+      toast('Request received. Your AI Workforce plan is ready to be discussed.');
+    }catch(err){
+      console.error(err);
+      toast('We could not submit the request. Please try again.');
+    }finally{
+      btn.disabled=false; btn.textContent='Request My AI Workforce Plan';
+    }
+  }
+  $('#submitLead')?.addEventListener('click',submitLead);
+
+  // Negotiation chat
+  const chatMessages=$('#chatMessages'), chatInput=$('#chatInput'), sendBtn=$('#sendBtn');
+  const responses=[
+    {keys:['price','discount','cost','cheaper'],text:'Anchor on value before discussing price. Ask what outcome the buyer needs, then trade concessions rather than giving them away. Suggested move: “If we can align on a 12-month commitment, I can explore a commercial adjustment.”'},
+    {keys:['budget','expensive'],text:'Budget pressure detected. Protect the core package, then offer a controlled scope trade: term, implementation timing, volume, or support level. Avoid an unconditional discount.'},
+    {keys:['competitor','alternative','compare'],text:'Competitive pressure detected. Clarify the comparison criteria first. Reframe around business impact, risk, time-to-value and total cost of ownership rather than feature-by-feature discounting.'},
+    {keys:['delay','later','think'],text:'Stall signal detected. Ask what specifically needs to be resolved before a decision. Convert “later” into a dated next step with an owner and a clear decision condition.'},
+    {keys:['contract','term','agreement'],text:'Contract signal detected. Separate commercial terms from risk terms. Identify the non-negotiables, then trade lower-cost concessions for higher-value commitments.'}
+  ];
+  function addMessage(text,who='ai'){
+    if(!chatMessages)return;
+    const wrap=document.createElement('div');
+    wrap.className=`chat-message ${who}`;
+    wrap.innerHTML=`<div class="message-bubble">${escapeHtml(text)}</div>`;
+    chatMessages.appendChild(wrap);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function getResponse(text){
+    const t=text.toLowerCase();
+    return (responses.find(r=>r.keys.some(k=>t.includes(k)))||{
+      text:'I’d approach this in four moves: clarify the buyer’s underlying constraint, protect your value anchor, trade concessions conditionally, and finish with a specific next step. If you share the objection or buyer message, I can turn it into a negotiation-ready response.'
+    }).text;
+  }
+  function sendMessage(){
+    const value=chatInput?.value.trim();
+    if(!value)return;
+    addMessage(value,'user'); chatInput.value='';
+    sendBtn && (sendBtn.disabled=true);
+    setTimeout(()=>{addMessage(getResponse(value),'ai');sendBtn&&(sendBtn.disabled=false);},650);
+  }
+  sendBtn?.addEventListener('click',sendMessage);
+  chatInput?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+
+  function startAnalysis(){
+    scrollToId('workspace');
+    if(chatInput){chatInput.focus();toast('Negotiation analysis started. Tell the agent what the buyer said.');}
+  }
+  $('#startNegotiationBtn')?.addEventListener('click',startAnalysis);
+  $('#runDemoBtn')?.addEventListener('click',runDemo);
+
+  function runDemo(){
+    if(state.demoRunning)return;
+    state.demoRunning=true;
+    toast('Demo simulation started.');
+    const demo=[
+      'Buyer: “We like the solution, but your price is 18% above the other vendor.”',
+      'Agent: Competitive objection detected. Preserve the value anchor before discussing price.',
+      'Agent: “If price is the only gap, can we compare implementation risk and expected time-to-value before changing scope?”',
+      'Buyer: “If you can improve the commercial terms, we can move this week.”',
+      'Agent: Recommended trade: exchange a limited concession for a 12-month commitment and a decision date.',
+      'Outcome: Negotiation moved from discount request → conditional value trade.'
+    ];
+    let i=0;
+    const tick=()=>{
+      if(i<demo.length){addMessage(demo[i],i%2?'ai':'user');i++;setTimeout(tick,900);}
+      else {state.demoRunning=false;toast('Demo complete — negotiation strategy generated.');}
+    };
+    tick();
+  }
+
+  // CTA links with hash targets
+  $$('a[href="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const label=a.textContent.toLowerCase();
+      if(label.includes('book')||label.includes('workforce')||label.includes('proposal')) openLeadModal();
+      else if(label.includes('playbook')) scrollToId('how-it-works');
+      else if(label.includes('demo')) runDemo();
+    });
+  });
+
+  // Add stable anchors without rewriting the original markup.
+  const main=$('.main-content');
+  const headings=$$('h1,h2,h3',main);
+  headings.forEach(el=>{
+    const t=el.textContent.toLowerCase();
+    if(t.includes('close deals')) el.closest('section,div')?.setAttribute('id','workspace');
+    if(t.includes('how your ai negotiation agent works')) el.closest('section,div')?.setAttribute('id','how-it-works');
+    if(t.includes('negotiation performance')) el.closest('section,div')?.setAttribute('id','performance');
+  });
+
+  // Progressive reveal for premium feel.
+  const revealables=$$('.card,.metric-card,.feature-card,.step-card');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-in');io.unobserve(e.target);}});
+    },{threshold:.08});
+    revealables.forEach(el=>{el.classList.add('reveal-ready');io.observe(el);});
+  }
+
+  // Prevent accidental form navigation.
+  $('#leadForm')?.addEventListener('submit',e=>{e.preventDefault();submitLead();});
+
+  // Helpful keyboard shortcuts.
+  window.OrionPulseNegotiation = {
+    openLeadModal, closeLeadModal, startAnalysis, runDemo, toast
+  };
+})();
+</script>
+<style>
+.reveal-ready{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal-in{opacity:1;transform:none}
+.command-palette.active{display:flex}
+.modal-overlay.active{display:flex}
+.toast{opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s}
+.toast.show{opacity:1;transform:none}
+.chat-message{animation:messageIn .24s ease both}
+@keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+</style>
+
+</body></html>
